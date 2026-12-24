@@ -6,7 +6,7 @@
             <field name="name">eBarimt PosAPI::sendData by day</field>
             <field name="model_id" ref="model_account_ebarimt_posapi" />
             <field name="state">code</field>
-            <field name="code">model.run_send_data([1])</field>
+            <field name="code">model.run_send_data()</field>
             <field name="interval_number">1</field>
             <field name="interval_type">days</field>
         </record>

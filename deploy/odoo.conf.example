@@ -1,0 +1,12 @@
+[options]
+addons_path = /mnt/extra-addons
+data_dir = /var/lib/odoo
+; Master password for the database manager. setup.sh replaces it with a random one.
+admin_passwd = REPLACE_ME
+; A shop's POS runs fine with one process; raise workers for many users (and see Odoo's docs).
+workers = 0
+max_cron_threads = 1
+; Behind an HTTPS reverse proxy (nginx, Caddy), set proxy_mode = True.
+proxy_mode = False
+; After creating your database, set list_db = False so the database manager is hidden.
+list_db = True

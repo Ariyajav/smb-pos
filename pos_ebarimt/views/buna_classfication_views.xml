@@ -191,7 +191,7 @@
             <field name="inherit_id" ref="product.product_template_form_view"/>
             <field name="arch" type="xml">
                 <xpath expr="//page[@name='inventory']" position="after">
-                    <page string="БҮНА Classification" name="buna_classification" groups="account.group_account_user">
+                    <page string="БҮНА Classification" name="buna_classification" groups="account.group_account_invoice,point_of_sale.group_pos_manager">
                         <group>
                             <group>
                                 <field name="buna_classification_id" options="{'no_create': True}"/>

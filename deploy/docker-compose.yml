@@ -1,0 +1,39 @@
+# Odoo 19 with this repo's modules, for one shop or company on its own server.
+# Set up with ./setup.sh, then: docker compose up -d   (see docs/self-hosting.md)
+name: smb-pos
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?run ./setup.sh first}
+      POSTGRES_DB: postgres
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  odoo:
+    image: odoo:19.0
+    depends_on:
+      - db
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: ${DB_PASSWORD:?run ./setup.sh first}
+    extra_hosts:
+      # Lets Odoo reach a PosAPI that runs on this same server: http://host.docker.internal:7080
+      - "host.docker.internal:host-gateway"
+    ports:
+      # 127.0.0.1 keeps Odoo on this machine only (put an HTTPS proxy in front for the internet).
+      # Set ODOO_BIND=0.0.0.0 in .env to let tills on the shop's LAN connect directly.
+      - "${ODOO_BIND:-127.0.0.1}:${ODOO_PORT:-8069}:8069"
+    volumes:
+      - odoo-data:/var/lib/odoo
+      - ./odoo.conf:/etc/odoo/odoo.conf:ro
+      - ..:/mnt/extra-addons:ro
+    restart: unless-stopped
+
+volumes:
+  db-data:
+  odoo-data:
