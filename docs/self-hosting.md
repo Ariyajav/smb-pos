@@ -51,7 +51,7 @@ Optional modules, installed the same way with `-i`: `egrow_theme` (colors), `pos
 
 Do these steps as the administrator, in this order. Menu names are given in English and in the Mongolian interface.
 
-1. **Company.** Settings > Companies > your company (Тохиргоо > Компаниуд).
+1. **Company.** Settings > Users & Companies > Companies > your company (Тохиргоо > Хэрэглэгчид болон компаниуд > Компаниуд).
    - Country: Mongolia. Currency: MNT.
    - **Tax ID** (Татварын дугаар): the company's TIN (11 or 14 digits). This is the merchant TIN sent with every receipt, unless the company's contact has a **VAT Tin No**.
    - Tab **ebarimt Setting**: **Parent Merchant TIN** only if your PosAPI is registered to a parent company; **Ebarimt pos number** (posNo) if your PosAPI gave you one; **Not a VAT payer** if the company is not registered for VAT.
