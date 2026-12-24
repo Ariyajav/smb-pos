@@ -18,9 +18,8 @@ company currency is then set to MNT.
 
 Then, in the new database:
 
-1. Open **Accounting › Configuration › eBarimt PosAPI › Demo PosAPI** and
+1. Open **Invoicing › Configuration › eBarimt › eBarimt PosAPI › Demo PosAPI** and
    set the URL (and API key, if you use a gateway) of your PosAPI.
-   Do the same for **POS API Request URL** on the company.
 2. Open **Point of Sale › eBarimt Demo POS** and start a session.
 
 ## What it creates

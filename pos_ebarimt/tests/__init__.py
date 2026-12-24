@@ -7,3 +7,4 @@ from . import test_send_data
 from . import test_district_sync
 from . import test_bill_date
 from . import test_issued_at_shop
+from . import test_setup_paths

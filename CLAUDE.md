@@ -29,6 +29,14 @@ Until 2026-11-05 no PR had run its tests. That day all 34 passed on `main`.
   `(identifier, config_id)` and must keep `@api.model`. #8 inserted a new method between the
   decorator and it, so `config_id` was taken as the order and receipts printed another order's
   bill (#9; `test_receipt_data` covers it). When you add a method, keep each decorator on its own.
+- A fresh Community database's admin has the Invoicing and POS admin groups but not
+  `account.group_account_user` (full accounting). A setup screen or tab limited to that group is
+  invisible to the person installing the modules: use `account.group_account_invoice` and
+  `point_of_sale.group_pos_manager` instead (`test_setup_paths`).
+- `noupdate="1"` data (crons) doesn't change on `-u`: fix existing databases in a
+  `migrations/<version>/post-migrate.py`, as 19.0.1.5.11 does for the sendData cron.
+- `deploy/` (Docker Compose) and `docs/self-hosting*.md` are how outside users install the modules.
+  When a setup step, menu or field label changes, update both guides in the same PR.
 - Browser receipts print at 266 px (about 70 mm). 58 mm printers need the per-POS paper width,
   and the QR is sized in mm (#12).
 

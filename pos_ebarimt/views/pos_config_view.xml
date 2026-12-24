@@ -11,8 +11,6 @@
                 <xpath expr="//notebook" position="inside">
                     <page string="ebarimt Setting" name="ebarimt_setting">
                         <group string="ebarimt POS API Setting">
-                            <field name="service_url"/>
-                            <field name="vat_tin"/>
                             <field name="parent_merchant_tin"/>
                             <field name="ebarimt_pos_number"/>
                             <field name="ebarimt_no_vat"/>

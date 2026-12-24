@@ -47,8 +47,8 @@
 
         <menuitem id="menu_account_ebarimt_posapi" name="eBarimt" parent="account.account_account_menu" sequence="9">
             <menuitem id="menu_action_account_ebarimt_posapi" action="action_account_ebarimt_posapi" sequence="1" />
-            <!-- <menuitem id="menu_product_classification_code" action="action_product_classification_code" sequence="2" />
             <menuitem id="menu_product_vat_codes" action="action_product_vat_code" sequence="3" />
+            <!-- <menuitem id="menu_product_classification_code" action="action_product_classification_code" sequence="2" />
             <menuitem id="menu_res_country_sub_state" action="action_res_country_sub_state" sequence="4" /> -->
         </menuitem>
     </data>
